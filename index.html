@@ -587,12 +587,42 @@ const firebaseConfig = {
 
     const STORAGE_KEY = 'qng_fc_stats_v1';
     const ADMIN_AUTH_KEY = 'qng_fc_admin_logged_in';
+async function handleAdminLogin(event) {
+  event.preventDefault(); // Chặn tải lại trang
 
-    // Tài khoản Admin mặc định (khi chạy Local Mode)
-    const LOCAL_ADMIN_CREDENTIALS = {
-      email: 'admin@qngfc.vn',
-      password: 'qng2025'
-    };
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const errorEl = document.getElementById('loginError'); // Thẻ hiện thông báo lỗi nếu có
+
+  if (errorEl) errorEl.textContent = '';
+
+  try {
+    // Gọi đăng nhập lên Firebase Auth
+    await window.firebaseSignIn(email, password);
+
+    // Đánh dấu đã đăng nhập thành công
+    isAdmin = true;
+    // Cập nhật giao diện (ẩn modal, hiện nút chỉnh sửa, đổi nhãn Local Mode -> Cloud Mode)
+    document.getElementById('loginModal')?.classList.add('hidden');
+    if (typeof updateUIForAdmin === 'function') updateUIForAdmin();
+
+    alert('Đăng nhập Admin (Firebase) thành công!');
+  } catch (error) {
+    console.error('Lỗi đăng nhập Firebase:', error.code, error.message);
+    const msg =
+      error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found'
+        ? 'Sai email hoặc mật khẩu tài khoản Firebase!'
+        : error.code === 'auth/unauthorized-domain'
+        ? 'Tên miền Vercel này chưa được thêm vào Authorized domains trên Firebase!'
+        : 'Đăng nhập thất bại: ' + error.message;
+
+    if (errorEl) {
+      errorEl.textContent = msg;
+    } else {
+      alert(msg);
+    }
+  }
+}
 
     // Dữ liệu mẫu thực tế cho QNG FC (Quang Ninh 2025 Tour Guide)
     const DEFAULT_DATA = {
