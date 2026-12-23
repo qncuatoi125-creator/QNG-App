@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QNG FC | Thống Kê Đội Bóng Quang Ninh 2025 Tour Guide</title>
+
+  <!-- Font chữ thể thao hiện đại Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            qng: {
+              navy: '#071527',
+              card: '#0D223D',
+              border: '#1B3A5E',
+              blue: '#0077C8',
+              light: '#38BDF8',
+              gold: '#F59E0B'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #071527;
+      color: #F1F5F9;
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 119, 200, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(245, 158, 11, 0.08), transparent 40%);
+      background-attachment: fixed;
+    }
+
+    /* Tùy chỉnh thanh cuộn */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #071527; }
+    ::-webkit-scrollbar-thumb { background: #1B3A5E; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0077C8; }
+
+    /* Hiệu ứng chuyển tab mượt mà */
+    .tab-pane { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card {
+      background: rgba(13, 34, 61, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid #1B3A5E;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-qng-blue selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- HƯỚNG DẪN ĐẶT LOGO:                                                   -->
+  <!-- Đặt file ảnh logo của đội cùng thư mục với file index.html này        -->
+  <!-- và đặt tên là "logo.png" (hoặc thay src="./logo.png" thành link ảnh). -->
+  <!-- Nếu chưa có file logo.png, hệ thống sẽ tự động hiện huy hiệu SVG đẹp. -->
+  <!-- ===================================================================== -->
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 glass-card border-b border-qng-border/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <!-- Logo & Tên đội -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('overview')">
+        <div class="w-11 h-11 rounded-xl bg-qng-navy border border-qng-border flex items-center justify-center overflow-hidden shadow-lg shadow-qng-blue/20 shrink-0">
+          <img
+            src="./logo.png"
+            alt="QNG FC Logo"
+            class="w-full h-full object-contain p-0.5"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Fallback SVG Shield Logo -->
+          <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-qng-blue to-qng-navy text-white">
+            <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none">
+              <path d="M32 4L8 12V30C8 46.5 18.2 55.6 32 60C45.8 55.6 56 46.5 56 30V12L32 4Z" fill="#0077C8" stroke="#FFFFFF" stroke-width="3"/>
+              <path d="M32 4L8 12V30C8 46.5 18.2 55.6 32 60V4Z" fill="#FFFFFF" fill-opacity="0.92"/>
+              <text x="32" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#071527" stroke="#FFFFFF" stroke-width="0.5">QNG</text>
+              <text x="32" y="46" text-anchor="middle" font-size="7" font-weight="800" fill="#F59E0B">2025</text>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-black tracking-tight text-white leading-none">QNG <span class="text-qng-light">FC</span></h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-qng-gold/20 text-qng-gold border border-qng-gold/30">2025</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">Quang Ninh Tour Guide</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 bg-qng-navy/80 p-1 rounded-xl border border-qng-border">
+        <button data-tab="overview" onclick="switchTab('overview')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Tổng quan
+        </button>
+        <button data-tab="squad" onclick="switchTab('squad')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+          <i data-lucide="users" class="w-4 h-4"></i> Thành viên
+        </button>
+        <button data-tab="matches" onclick="switchTab('matches')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+          <i data-lucide="calendar-days" class="w-4 h-4"></i> Trận đấu
+        </button>
+        <button data-tab="highlights" onclick="switchTab('highlights')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+          <i data-lucide="video" class="w-4 h-4"></i> Highlights
+        </button>
+      </nav>
+
+      <!-- Admin Actions -->
+      <div class="flex items-center gap-2">
+        <span id="firebase-status-badge" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Local Mode
+        </span>
+
+        <button id="btn-admin-login" onclick="openLoginModal()" class="px-3.5 py-2 rounded-xl bg-qng-blue hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-qng-blue/25 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Đăng nhập Admin</span>
+        </button>
+
+        <div id="admin-logged-in-controls" class="hidden items-center gap-2">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-qng-gold/15 text-qng-gold border border-qng-gold/30 text-xs font-bold">
+            <i data-lucide="crown" class="w-3.5 h-3.5"></i> ADMIN
+          </span>
+          <button onclick="logoutAdmin()" title="Đăng xuất" class="p-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 transition-all">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Tabs -->
+    <div class="md:hidden border-t border-qng-border/60 bg-qng-navy/90 px-2 py-1.5 flex items-center justify-around gap-1">
+      <button data-tab="overview" onclick="switchTab('overview')" class="nav-btn flex-1 py-2 rounded-lg text-[11px] font-semibold flex flex-col items-center gap-1">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Tổng quan
+      </button>
+      <button data-tab="squad" onclick="switchTab('squad')" class="nav-btn flex-1 py-2 rounded-lg text-[11px] font-semibold flex flex-col items-center gap-1">
+        <i data-lucide="users" class="w-4 h-4"></i> Thành viên
+      </button>
+      <button data-tab="matches" onclick="switchTab('matches')" class="nav-btn flex-1 py-2 rounded-lg text-[11px] font-semibold flex flex-col items-center gap-1">
+        <i data-lucide="calendar-days" class="w-4 h-4"></i> Trận đấu
+      </button>
+      <button data-tab="highlights" onclick="switchTab('highlights')" class="nav-btn flex-1 py-2 rounded-lg text-[11px] font-semibold flex flex-col items-center gap-1">
+        <i data-lucide="video" class="w-4 h-4"></i> Highlights
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Thanh điều khiển Bộ lọc tháng & Công cụ sao lưu (khi là Admin) -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-card p-4 rounded-2xl">
+      <div class="flex items-center gap-3 flex-wrap">
+        <div class="flex items-center gap-2 text-sm font-semibold text-slate-300">
+          <i data-lucide="filter" class="w-4 h-4 text-qng-light"></i>
+          <span>Bộ lọc thống kê:</span>
+        </div>
+        <select id="month-filter" onchange="handleMonthChange(this.value)" class="bg-qng-navy border border-qng-border rounded-xl px-3.5 py-2 text-sm font-semibold text-white focus:outline-none focus:border-qng-light cursor-pointer">
+          <!-- Render động bằng JS -->
+        </select>
+      </div>
+
+      <!-- Admin Quick Toolbar -->
+      <div id="admin-toolbar" class="hidden flex-wrap items-center gap-2">
+        <button onclick="exportDataJSON()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-qng-border text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-qng-light"></i> Xuất JSON
+        </button>
+        <label class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-qng-border text-xs font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer transition">
+          <i data-lucide="upload" class="w-3.5 h-3.5 text-emerald-400"></i> Nhập JSON
+          <input type="file" accept=".json" class="hidden" onchange="importDataJSON(event)" />
+        </label>
+        <button onclick="resetDemoData()" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs font-semibold text-rose-300 flex items-center gap-1.5 transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Dữ liệu mẫu
+        </button>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- TAB 1: TỔNG QUAN (OVERVIEW)                                       -->
+    <!-- ================================================================= -->
+    <section id="tab-overview" class="tab-pane space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-qng-blue/90 via-sky-700/80 to-qng-navy border border-qng-border p-6 sm:p-8 shadow-2xl">
+        <div class="absolute -right-12 -top-12 w-64 h-64 bg-qng-gold/15 rounded-full blur-3xl"></div>
+        <div class="relative z-10 flex flex-col md:flex-row items-center gap-6">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-qng-navy/80 border-2 border-white/20 p-2 shadow-xl shrink-0 flex items-center justify-center">
+            <img
+              src="./logo.png"
+              alt="QNG FC Logo"
+              class="w-full h-full object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden w-full h-full items-center justify-center">
+              <svg viewBox="0 0 64 64" class="w-20 h-20" fill="none">
+                <path d="M32 4L8 12V30C8 46.5 18.2 55.6 32 60C45.8 55.6 56 46.5 56 30V12L32 4Z" fill="#0077C8" stroke="#FFFFFF" stroke-width="3"/>
+                <path d="M32 4L8 12V30C8 46.5 18.2 55.6 32 60V4Z" fill="#FFFFFF" fill-opacity="0.95"/>
+                <text x="32" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#071527" stroke="#FFFFFF" stroke-width="0.6">QNG</text>
+                <text x="32" y="47" text-anchor="middle" font-size="8" font-weight="800" fill="#F59E0B">2025</text>
+              </svg>
+            </div>
+          </div>
+          <div class="text-center md:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider mb-2">
+              Hệ thống thống kê nội bộ
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">QNG FC — QUANG NINH 2025</h2>
+            <p class="text-sky-100/90 text-sm sm:text-base mt-1 max-w-2xl">
+              Cập nhật tỉ số, chuyên cần hàng tháng, bảng xếp hạng bàn thắng - kiến tạo và kho video highlight của anh em Hướng dẫn viên du lịch Quảng Ninh.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div id="kpi-cards" class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Render động bằng JS -->
+      </div>
+
+      <!-- Bảng vinh danh tháng & Trận đấu gần nhất -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Top Scorers & Assisters -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <i data-lucide="trophy" class="w-5 h-5 text-qng-gold"></i>
+              <span>Top Ghi Bàn & Kiến Tạo</span>
+            </h3>
+            <button onclick="switchTab('squad')" class="text-xs font-semibold text-qng-light hover:underline">Xem tất cả →</button>
+          </div>
+          <div id="overview-leaderboard" class="space-y-3">
+            <!-- Render động bằng JS -->
+          </div>
+        </div>
+
+        <!-- Recent Match Card -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <i data-lucide="flame" class="w-5 h-5 text-orange-400"></i>
+              <span>Trận Gần Nhất</span>
+            </h3>
+            <button onclick="switchTab('matches')" class="text-xs font-semibold text-qng-light hover:underline">Lịch sử →</button>
+          </div>
+          <div id="overview-recent-match" class="flex-1 flex flex-col justify-center">
+            <!-- Render động bằng JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 2: DANH SÁCH THÀNH VIÊN & THỐNG KÊ (SQUAD)                    -->
+    <!-- ================================================================= -->
+    <section id="tab-squad" class="tab-pane hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-white">Danh Sách Thành Viên & Thống Kê</h2>
+          <p class="text-sm text-slate-400 mt-0.5">Số liệu tự động tính toán theo tháng đã chọn ở bộ lọc phía trên.</p>
+        </div>
+        <button id="btn-add-player" onclick="openPlayerModal()" class="hidden px-4 py-2.5 rounded-xl bg-qng-blue hover:bg-sky-500 text-white text-sm font-bold shadow-lg shadow-qng-blue/25 items-center justify-center gap-2 transition">
+          <i data-lucide="user-plus" class="w-4 h-4"></i> Thêm cầu thủ
+        </button>
+      </div>
+
+      <!-- Tìm kiếm & Sắp xếp -->
+      <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="player-search" type="text" oninput="renderSquad()" placeholder="Tìm theo tên hoặc số áo cầu thủ..." class="w-full bg-qng-navy border border-qng-border rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-qng-light" />
+        </div>
+        <select id="player-sort" onchange="renderSquad()" class="bg-qng-navy border border-qng-border rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-qng-light cursor-pointer">
+          <option value="number">Sắp xếp: Số áo (tăng dần)</option>
+          <option value="goals">Sắp xếp: Bàn thắng (cao → thấp)</option>
+          <option value="assists">Sắp xếp: Kiến tạo (cao → thấp)</option>
+          <option value="appearances">Sắp xếp: Số trận tham gia (cao → thấp)</option>
+        </select>
+      </div>
+
+      <!-- Bảng thống kê Responsive -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-qng-border bg-qng-navy/70 text-[11px] uppercase tracking-wider text-slate-400 font-bold">
+                <th class="py-3.5 px-4 text-center w-20">Số áo</th>
+                <th class="py-3.5 px-4">Cầu thủ</th>
+                <th class="py-3.5 px-4">Vị trí</th>
+                <th class="py-3.5 px-4 text-center">Số trận</th>
+                <th class="py-3.5 px-4 text-center">Bàn thắng</th>
+                <th class="py-3.5 px-4 text-center">Kiến tạo</th>
+                <th class="py-3.5 px-4 text-center">G+A</th>
+                <th id="th-player-actions" class="hidden py-3.5 px-4 text-right">Quản trị</th>
+              </tr>
+            </thead>
+            <tbody id="squad-tbody" class="divide-y divide-qng-border/60 text-sm">
+              <!-- Render động bằng JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 3: LỊCH SỬ TRẬN ĐẤU (MATCHES)                                 -->
+    <!-- ================================================================= -->
+    <section id="tab-matches" class="tab-pane hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-white">Lịch Sử Trận Đấu</h2>
+          <p class="text-sm text-slate-400 mt-0.5">Nhấn vào từng trận để xem danh sách cầu thủ tham gia, người ghi bàn và kiến tạo.</p>
+        </div>
+        <button id="btn-add-match" onclick="openMatchModal()" class="hidden px-4 py-2.5 rounded-xl bg-qng-blue hover:bg-sky-500 text-white text-sm font-bold shadow-lg shadow-qng-blue/25 items-center justify-center gap-2 transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> Thêm trận đấu
+        </button>
+      </div>
+
+      <div id="matches-list" class="space-y-4">
+        <!-- Render động bằng JS -->
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 4: VIDEO HIGHLIGHT (HIGHLIGHTS)                               -->
+    <!-- ================================================================= -->
+    <section id="tab-highlights" class="tab-pane hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-white">Video Highlights</h2>
+          <p class="text-sm text-slate-400 mt-0.5">Tổng hợp những bàn thắng đẹp và khoảnh khắc đáng nhớ của QNG FC.</p>
+        </div>
+        <button id="btn-add-video" onclick="openVideoModal()" class="hidden px-4 py-2.5 rounded-xl bg-qng-blue hover:bg-sky-500 text-white text-sm font-bold shadow-lg shadow-qng-blue/25 items-center justify-center gap-2 transition">
+          <i data-lucide="video" class="w-4 h-4"></i> Thêm Video Highlight
+        </button>
+      </div>
+
+      <div id="highlights-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Render động bằng JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-qng-border/60 bg-qng-navy/80 py-6 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <p>© 2025 - 2026 <strong class="text-white">QNG FC (Quang Ninh Tour Guide)</strong>. Tất cả vì đam mê sân cỏ.</p>
+      <p class="flex items-center gap-1.5">
+        <i data-lucide="code-2" class="w-3.5 h-3.5 text-qng-light"></i>
+        <span>Sẵn sàng triển khai trên GitHub & Vercel</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- CÁC HỘP THOẠI (MODALS)                                                -->
+  <!-- ===================================================================== -->
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- 1. Modal Đăng nhập Admin -->
+  <div id="modal-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6 relative shadow-2xl">
+      <button onclick="closeModal('modal-login')" class="absolute right-4 top-4 text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-xl bg-qng-blue/20 text-qng-light flex items-center justify-center border border-qng-blue/30">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-white">Đăng nhập Quản trị viên</h3>
+          <p class="text-xs text-slate-400">Mở khóa quyền thêm/sửa cầu thủ, trận đấu và video.</p>
+        </div>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tài khoản / Email</label>
+          <input id="login-email" type="text" required placeholder="admin@qngfc.vn" class="w-full bg-qng-navy border border-qng-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-qng-light" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Mật khẩu</label>
+          <input id="login-password" type="password" required placeholder="••••••••" class="w-full bg-qng-navy border border-qng-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-qng-light" />
+        </div>
+
+        <div class="p-3 rounded-xl bg-qng-gold/10 border border-qng-gold/25 text-xs text-amber-200/90 leading-relaxed">
+          <strong class="text-qng-gold">Chế độ Demo (Local Mode):</strong><br/>
+          Tài khoản mặc định: <code class="bg-black/30 px-1.5 py-0.5 rounded font-mono">admin@qngfc.vn</code><br/>
+          Mật khẩu mặc định: <code class="bg-black/30 px-1.5 py-0.5 rounded font-mono">qng2025</code>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-qng-blue hover:bg-sky-500 text-white font-bold text-sm shadow-lg shadow-qng-blue/25 transition">
+          Đăng nhập
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Modal Thêm / Sửa Cầu Thủ -->
+  <div id="modal-player" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6 relative shadow-2xl">
+      <button onclick="closeModal('modal-player')" class="absolute right-4 top-4 text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 id="modal-player-title" class="text-lg font-bold text-white mb-5">Thêm cầu thủ mới</h3>
+      <form onsubmit="savePlayer(event)" class="space-y-4">
+        <input type="hidden" id="player-id" />
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-1">
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Số áo</label>
+            <input id="player-number" type="number" min="0" max="99" required class="w-full bg-qng-navy border border-qng-border rounded-xl px-3 py-2.5 text-sm text-white text-center font-bold focus:outline-none focus:border-qng-light" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Vị trí</label>
+            <select id="player-position" class="w-full bg-qng-navy border border-qng-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-qng-light">
+              <option value="Thủ môn">Thủ môn (GK)</option>
+              <option value="Hậu vệ">Hậu vệ (DF)</option>
+              <option value="Tiền vệ">Tiền vệ (MF)</option>
+              <option value="Tiền đạo">Tiền đạo (FW)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Họ và tên cầu thủ</label>
+          <input id="player-name" type="text" required placeholder="VD: Nguyễn Văn A" class="w-full bg-qng-navy border border-qng-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-qng-light" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-player')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-300">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-qng-blue hover:bg-sky-500 text-sm font-bold text-white shadow-lg shadow-qng-blue/25">Lưu cầu thủ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Modal Thêm / Sửa Trận Đấu -->
+  <div id="modal-match" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col relative shadow-2xl">
+      <div class="p-5 border-b border-qng-border flex items-center justify-between">
+        <h3 id="modal-match-title" class="text-lg font-bold text-white">Thêm trận đấu mới</h3>
+        <button onclick="closeModal('modal-match')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form onsubmit="saveMatch(event)" class="p-5 overflow-y-auto space-y-5 flex-1">
+        <input type="hidden" id="match-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Ngày thi đấu</label>
+            <input id="match-date" type="date" required class="w-full bg-qng-navy border border-qng-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-qng-light" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Đối thủ</label>
+            <input id="match-opponent" type="text" required placeholder="VD: FC Hạ Long Bay" class="w-full bg-qng-navy border border-qng-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-qng-light" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-qng-navy/70 border border-qng-border">
+          <div>
+            <label class="block text-xs font-semibold text-qng-light mb-1.5 text-center">Bàn thắng QNG FC</label>
+            <input id="match-qng-score" type="number" min="0" required value="0" class="w-full bg-qng-card border border-qng-border rounded-xl px-3 py-2 text-2xl font-black text-white text-center focus:outline-none focus:border-qng-light" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 text-center">Bàn thắng Đối thủ</label>
+            <input id="match-opp-score" type="number" min="0" required value="0" class="w-full bg-qng-card border border-qng-border rounded-xl px-3 py-2 text-2xl font-black text-white text-center focus:outline-none focus:border-qng-light" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-2">Ghi chú / Sân thi đấu</label>
+          <input id="match-note" type="text" placeholder="VD: Sân cỏ nhân tạo Cột 5 - Giao hữu" class="w-full bg-qng-navy border border-qng-border rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-qng-light" />
+        </div>
+
+        <!-- Danh sách cầu thủ tham gia + bàn thắng / kiến tạo -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-300">Cầu thủ tham gia & Thông số trận đấu</label>
+            <span class="text-[11px] text-slate-400">Tích chọn người ra sân</span>
+          </div>
+          <div id="match-players-checklist" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+            <!-- Render động bằng JS -->
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-qng-border">
+          <button type="button" onclick="closeModal('modal-match')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-300">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-qng-blue hover:bg-sky-500 text-sm font-bold text-white shadow-lg shadow-qng-blue/25">Lưu trận đấu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Modal Thêm Video Highlight -->
+  <div id="modal-video" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl w-full max-w-lg p-6 relative shadow-2xl">
+      <button onclick="closeModal('modal-video')" class="absolute right-4 top-4 text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="text-lg font-bold text-white mb-5">Thêm Video Highlight</h3>
+      <form onsubmit="saveVideo(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tiêu đề video</label>
+          <input id="video-title" type="text" required placeholder="VD: Siêu phẩm sút xa của Quang Hải #19" class="w-full bg-qng-navy border border-qng-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-qng-light" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Ngày đăng</label>
+            <input id="video-date" type="date" required class="w-full bg-qng-navy border border-qng-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-qng-light" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Thuộc trận đấu</label>
+            <select id="video-match" class="w-full bg-qng-navy border border-qng-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-qng-light">
+              <!-- Render động -->
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Link Video (YouTube, TikTok embed, hoặc MP4 trực tiếp)</label>
+          <input id="video-url" type="url" placeholder="https://www.youtube.com/watch?v=... hoặc https://.../clip.mp4" class="w-full bg-qng-navy border border-qng-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-qng-light" />
+        </div>
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-qng-border"></div>
+          <span class="flex-shrink mx-3 text-[11px] text-slate-400 uppercase font-semibold">Hoặc chọn file từ máy</span>
+          <div class="flex-grow border-t border-qng-border"></div>
+        </div>
+        <div>
+          <input id="video-file" type="file" accept="video/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-qng-navy file:text-qng-light hover:file:bg-slate-800 cursor-pointer" />
+          <p class="text-[11px] text-amber-300/80 mt-1.5">* Lưu ý: File chọn từ máy chỉ xem trước tạm thời trong phiên hiện tại (khuyên dùng link YouTube/MP4 để cả đội xem lâu dài trên Vercel).</p>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-video')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-300">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-qng-blue hover:bg-sky-500 text-sm font-bold text-white shadow-lg shadow-qng-blue/25">Đăng Video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC + FIREBASE READY STRUCTURE                           -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * CẤU HÌNH FIREBASE (TÙY CHỌN):
+     * Nếu muốn đồng bộ dữ liệu trực tuyến giữa tất cả thành viên khi dùng trên Vercel,
+     * bạn tạo 1 project tại https://console.firebase.google.com/ và dán cấu hình vào đây.
+     * Khi để trống, ứng dụng tự động chạy chế độ Local Demo (lưu trên localStorage).
+     */
+    const FIREBASE_CONFIG = {
+      // apiKey: "YOUR_API_KEY",
+      // authDomain: "YOUR_PROJECT.firebaseapp.com",
+      // projectId: "YOUR_PROJECT_ID",
+      // storageBucket: "YOUR_PROJECT.appspot.com",
+      // messagingSenderId: "YOUR_SENDER_ID",
+      // appId: "YOUR_APP_ID"
+    };
+
+    const STORAGE_KEY = 'qng_fc_stats_v1';
+    const ADMIN_AUTH_KEY = 'qng_fc_admin_logged_in';
+
+    // Tài khoản Admin mặc định (khi chạy Local Mode)
+    const LOCAL_ADMIN_CREDENTIALS = {
+      email: 'admin@qngfc.vn',
+      password: 'qng2025'
+    };
+
+    // Dữ liệu mẫu thực tế cho QNG FC (Quang Ninh 2025 Tour Guide)
+    const DEFAULT_DATA = {
+      players: [
+        { id: 'p1', number: 1, name: 'Nguyễn Minh Tuấn', position: 'Thủ môn' },
+        { id: 'p2', number: 4, name: 'Phạm Hoàng Nam', position: 'Hậu vệ' },
+        { id: 'p3', number: 5, name: 'Đỗ Đức Anh', position: 'Hậu vệ' },
+        { id: 'p4', number: 6, name: 'Vũ Văn Hùng', position: 'Hậu vệ' },
+        { id: 'p5', number: 7, name: 'Trần Quang Huy', position: 'Tiền vệ' },
+        { id: 'p6', number: 8, name: 'Lê Đình Trọng', position: 'Tiền vệ' },
+        { id: 'p7', number: 10, name: 'Nguyễn Hải Đăng', position: 'Tiền đạo' },
+        { id: 'p8', number: 11, name: 'Bùi Xuân Trường', position: 'Tiền vệ' },
+        { id: 'p9', number: 14, name: 'Hoàng Quốc Việt', position: 'Hậu vệ' },
+        { id: 'p10', number: 19, name: 'Đào Tiến Dũng', position: 'Tiền đạo' },
+        { id: 'p11', number: 21, name: 'Ngô Minh Khang', position: 'Tiền vệ' },
+        { id: 'p12', number: 23, name: 'Lý Thành Long', position: 'Thủ môn' }
+      ],
+      matches: [
+        {
+          id: 'm1',
+          date: '2026-10-18',
+          opponent: 'FC Hạ Long Bay',
+          qngScore: 4,
+          oppScore: 2,
+          note: 'Sân Cột 5 - Giao hữu cuối tuần',
+          stats: {
+            p1: { played: true, goals: 0, assists: 0 },
+            p2: { played: true, goals: 0, assists: 1 },
+            p3: { played: true, goals: 1, assists: 0 },
+            p5: { played: true, goals: 1, assists: 1 },
+            p6: { played: true, goals: 0, assists: 1 },
+            p7: { played: true, goals: 2, assists: 0 },
+            p8: { played: true, goals: 0, assists: 1 },
+            p10: { played: true, goals: 0, assists: 0 }
+          }
+        },
+        {
+          id: 'm2',
+          date: '2026-11-08',
+          opponent: 'FC Cẩm Phả United',
+          qngScore: 3,
+          oppScore: 3,
+          note: 'Sân Hòn Gai - Đá dưới mưa',
+          stats: {
+            p1: { played: true, goals: 0, assists: 0 },
+            p2: { played: true, goals: 0, assists: 0 },
+            p4: { played: true, goals: 0, assists: 1 },
+            p5: { played: true, goals: 0, assists: 1 },
+            p7: { played: true, goals: 1, assists: 1 },
+            p8: { played: true, goals: 1, assists: 0 },
+            p9: { played: true, goals: 0, assists: 0 },
+            p10: { played: true, goals: 1, assists: 0 },
+            p11: { played: true, goals: 0, assists: 0 }
+          }
+        },
+        {
+          id: 'm3',
+          date: '2026-12-06',
+          opponent: 'FC Bãi Cháy Tour',
+          qngScore: 5,
+          oppScore: 1,
+          note: 'Sân Cái Dăm - Trận thắng đậm nhất quý IV',
+          stats: {
+            p12: { played: true, goals: 0, assists: 0 },
+            p2: { played: true, goals: 0, assists: 0 },
+            p3: { played: true, goals: 0, assists: 1 },
+            p5: { played: true, goals: 2, assists: 1 },
+            p6: { played: true, goals: 0, assists: 2 },
+            p7: { played: true, goals: 1, assists: 1 },
+            p8: { played: true, goals: 1, assists: 0 },
+            p10: { played: true, goals: 1, assists: 0 },
+            p11: { played: true, goals: 0, assists: 0 }
+          }
+        },
+        {
+          id: 'm4',
+          date: '2026-12-20',
+          opponent: 'FC Đông Triều',
+          qngScore: 2,
+          oppScore: 3,
+          note: 'Sân Cột 8 - Giao lưu tất niên',
+          stats: {
+            p1: { played: true, goals: 0, assists: 0 },
+            p3: { played: true, goals: 0, assists: 0 },
+            p4: { played: true, goals: 0, assists: 0 },
+            p5: { played: true, goals: 0, assists: 1 },
+            p6: { played: true, goals: 0, assists: 0 },
+            p7: { played: true, goals: 1, assists: 0 },
+            p9: { played: true, goals: 0, assists: 0 },
+            p10: { played: true, goals: 1, assists: 1 }
+          }
+        }
+      ],
+      videos: [
+        {
+          id: 'v1',
+          title: 'Tổng hợp bàn thắng QNG FC 5 - 1 FC Bãi Cháy Tour',
+          date: '2026-12-07',
+          matchId: 'm3',
+          url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ'
+        },
+        {
+          id: 'v2',
+          title: 'Khoảnh khắc đẹp trận QNG FC 4 - 2 FC Hạ Long Bay',
+          date: '2026-10-19',
+          matchId: 'm1',
+          url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4'
+        }
+      ]
+    };
+
+    // Biến trạng thái ứng dụng
+    let appData = loadData();
+    let isAdmin = sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true';
+    let currentTab = 'overview';
+    let selectedMonth = 'all';
+    const expandedMatches = new Set();
+
+    // Tải dữ liệu từ localStorage
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.players) && Array.isArray(parsed.matches)) {
+            return {
+              players: parsed.players,
+              matches: parsed.matches,
+              videos: Array.isArray(parsed.videos) ? parsed.videos : []
+            };
+          }
+        }
+      } catch (e) {
+        console.error('Lỗi đọc dữ liệu:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function persistData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        showToast('Không thể lưu dữ liệu vào bộ nhớ trình duyệt.', 'error');
+      }
+    }
+
+    // Hiển thị thông báo (Toast) thay thế alert()
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-500/95 border-emerald-300/30 text-white',
+        error: 'bg-rose-500/95 border-rose-300/30 text-white',
+        info: 'bg-qng-blue/95 border-sky-300/30 text-white'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-sm font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(10px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    // Chuyển tab
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('bg-qng-blue', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('shadow-md', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+        btn.classList.toggle('hover:text-white', !isActive);
+      });
+      lucide.createIcons();
+    }
+
+    // Modal helpers
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      lucide.createIcons();
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    // Cập nhật giao diện theo quyền Admin
+    function syncAdminUI() {
+      document.getElementById('btn-admin-login').classList.toggle('hidden', isAdmin);
+      document.getElementById('admin-logged-in-controls').classList.toggle('hidden', !isAdmin);
+      document.getElementById('admin-logged-in-controls').classList.toggle('flex', isAdmin);
+      document.getElementById('admin-toolbar').classList.toggle('hidden', !isAdmin);
+      document.getElementById('admin-toolbar').classList.toggle('flex', isAdmin);
+
+      ['btn-add-player', 'btn-add-match', 'btn-add-video'].forEach(id => {
+        const btn = document.getElementById(id);
+        btn.classList.toggle('hidden', !isAdmin);
+        btn.classList.toggle('flex', isAdmin);
+      });
+
+      document.getElementById('th-player-actions').classList.toggle('hidden', !isAdmin);
+    }
+
+    function openLoginModal() {
+      document.getElementById('login-email').value = '';
+      document.getElementById('login-password').value = '';
+      openModal('modal-login');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-password').value;
+
+      if (email === LOCAL_ADMIN_CREDENTIALS.email && pass === LOCAL_ADMIN_CREDENTIALS.password) {
+        isAdmin = true;
+        sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
+        closeModal('modal-login');
+        syncAdminUI();
+        renderAll();
+        showToast('Đăng nhập quản trị thành công!', 'success');
+      } else {
+        showToast('Sai email hoặc mật khẩu! Xem gợi ý bên dưới.', 'error');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem(ADMIN_AUTH_KEY);
+      syncAdminUI();
+      renderAll();
+      showToast('Đã đăng xuất khỏi tài khoản Admin.', 'info');
+    }
+
+    // Lọc trận đấu theo tháng
+    function getFilteredMatches() {
+      const sorted = [...appData.matches].sort((a, b) => new Date(b.date) - new Date(a.date));
+      if (selectedMonth === 'all') return sorted;
+      return sorted.filter(m => m.date.startsWith(selectedMonth));
+    }
+
+    function buildMonthFilterOptions() {
+      const select = document.getElementById('month-filter');
+      const months = new Set(appData.matches.map(m => m.date.slice(0, 7)));
+      const sortedMonths = [...months].sort((a, b) => b.localeCompare(a));
+
+      let html = `<option value="all">Tất cả các tháng</option>`;
+      sortedMonths.forEach(ym => {
+        const [y, m] = ym.split('-');
+        html += `<option value="${ym}">Tháng ${parseInt(m, 10)}/${y}</option>`;
+      });
+      select.innerHTML = html;
+      if (selectedMonth !== 'all' && !months.has(selectedMonth)) {
+        selectedMonth = 'all';
+      }
+      select.value = selectedMonth;
+    }
+
+    function handleMonthChange(val) {
+      selectedMonth = val;
+      renderAll();
+    }
+
+    // Tính toán thống kê cho từng cầu thủ theo danh sách trận đấu
+    function computePlayerStats(matches) {
+      return appData.players.map(p => {
+        let appearances = 0, goals = 0, assists = 0;
+        matches.forEach(m => {
+          const st = m.stats && m.stats[p.id];
+          if (st && st.played) {
+            appearances += 1;
+            goals += Number(st.goals || 0);
+            assists += Number(st.assists || 0);
+          }
+        });
+        return { ...p, appearances, goals, assists, ga: goals + assists };
+      });
+    }
+
+    function formatDateVN(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    // Render toàn bộ giao diện
+    function renderAll() {
+      buildMonthFilterOptions();
+      renderOverview();
+      renderSquad();
+      renderMatches();
+      renderHighlights();
+      lucide.createIcons();
+    }
+
+    // 1. RENDER OVERVIEW
+    function renderOverview() {
+      const matches = getFilteredMatches();
+      const playerStats = computePlayerStats(matches);
+
+      let wins = 0, draws = 0, losses = 0, totalGoals = 0;
+      matches.forEach(m => {
+        totalGoals += Number(m.qngScore || 0);
+        if (m.qngScore > m.oppScore) wins++;
+        else if (m.qngScore === m.oppScore) draws++;
+        else losses++;
+      });
+
+      const topScorer = [...playerStats].sort((a, b) => b.goals - a.goals || b.assists - a.assists)[0];
+      const topAssister = [...playerStats].sort((a, b) => b.assists - a.assists || b.goals - a.goals)[0];
+
+      document.getElementById('kpi-cards').innerHTML = `
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between text-slate-400 text-xs font-semibold mb-2">
+            <span>Tổng số trận</span>
+            <i data-lucide="calendar-check" class="w-4 h-4 text-qng-light"></i>
+          </div>
+          <p class="text-3xl font-black text-white">${matches.length}</p>
+          <p class="text-[11px] text-slate-400 mt-1">${selectedMonth === 'all' ? 'Toàn mùa giải' : 'Trong tháng đã chọn'}</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between text-slate-400 text-xs font-semibold mb-2">
+            <span>Thắng / Hòa / Thua</span>
+            <i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <p class="text-2xl sm:text-3xl font-black text-white">
+            <span class="text-emerald-400">${wins}</span><span class="text-slate-600 mx-1">/</span><span class="text-amber-400">${draws}</span><span class="text-slate-600 mx-1">/</span><span class="text-rose-400">${losses}</span>
+          </p>
+          <p class="text-[11px] text-slate-400 mt-1">Tỉ lệ thắng: ${matches.length ? Math.round((wins / matches.length) * 100) : 0}%</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between text-slate-400 text-xs font-semibold mb-2">
+            <span>Tổng bàn thắng</span>
+            <i data-lucide="goal" class="w-4 h-4 text-sky-400"></i>
+          </div>
+          <p class="text-3xl font-black text-qng-light">${totalGoals}</p>
+          <p class="text-[11px] text-slate-400 mt-1">TB ${matches.length ? (totalGoals / matches.length).toFixed(1) : '0.0'} bàn/trận</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border-qng-gold/30">
+          <div class="flex items-center justify-between text-slate-400 text-xs font-semibold mb-2">
+            <span>Vua phá lưới</span>
+            <i data-lucide="award" class="w-4 h-4 text-qng-gold"></i>
+          </div>
+          <p class="text-lg font-extrabold text-white truncate">${topScorer && topScorer.goals > 0 ? topScorer.name : 'Chưa có'}</p>
+          <p class="text-xs font-bold text-qng-gold mt-1">${topScorer && topScorer.goals > 0 ? `${topScorer.goals} bàn thắng (#${topScorer.number})` : '—'}</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5 col-span-2 lg:col-span-1">
+          <div class="flex items-center justify-between text-slate-400 text-xs font-semibold mb-2">
+            <span>Vua kiến tạo</span>
+            <i data-lucide="sparkles" class="w-4 h-4 text-purple-400"></i>
+          </div>
+          <p class="text-lg font-extrabold text-white truncate">${topAssister && topAssister.assists > 0 ? topAssister.name : 'Chưa có'}</p>
+          <p class="text-xs font-bold text-purple-400 mt-1">${topAssister && topAssister.assists > 0 ? `${topAssister.assists} kiến tạo (#${topAssister.number})` : '—'}</p>
+        </div>
+      `;
+
+      // Bảng xếp hạng Top 5 G+A
+      const topList = [...playerStats].sort((a, b) => b.ga - a.ga || b.goals - a.goals).slice(0, 5);
+      const lbEl = document.getElementById('overview-leaderboard');
+      if (topList.length === 0) {
+        lbEl.innerHTML = `<p class="text-sm text-slate-400 py-4 text-center">Chưa có dữ liệu cầu thủ.</p>`;
+      } else {
+        lbEl.innerHTML = topList.map((p, idx) => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-qng-navy/60 border border-qng-border/60 hover:border-qng-blue/60 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${idx === 0 ? 'bg-qng-gold text-qng-navy' : idx === 1 ? 'bg-slate-300 text-qng-navy' : idx === 2 ? 'bg-amber-700 text-white' : 'bg-qng-card text-slate-300'}">${idx + 1}</span>
+              <div class="w-8 h-8 rounded-full bg-qng-blue/20 border border-qng-blue/40 flex items-center justify-center text-xs font-black text-qng-light shrink-0">#${p.number}</div>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-white truncate">${p.name}</p>
+                <p class="text-[11px] text-slate-400">${p.position} • ${p.appearances} trận</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0 text-right">
+              <div>
+                <p class="text-xs font-bold text-qng-light">${p.goals} BT</p>
+                <p class="text-[11px] text-purple-300">${p.assists} KT</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-qng-card border border-qng-border text-xs font-black text-white">${p.ga}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Trận gần nhất
+      const recentEl = document.getElementById('overview-recent-match');
+      if (matches.length === 0) {
+        recentEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Không có trận đấu nào trong khoảng thời gian này.</p>`;
+      } else {
+        const m = matches[0];
+        const badge = m.qngScore > m.oppScore
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">THẮNG</span>`
+          : m.qngScore === m.oppScore
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">HÒA</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">THUA</span>`;
+
+        recentEl.innerHTML = `
+          <div class="rounded-2xl bg-qng-navy/80 border border-qng-border p-5 text-center space-y-4">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>${formatDateVN(m.date)}</span>
+              ${badge}
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex-1">
+                <p class="text-sm font-black text-qng-light">QNG FC</p>
+              </div>
+              <div class="px-4 py-2 rounded-xl bg-qng-card border border-qng-border text-2xl font-black text-white tracking-wider">
+                ${m.qngScore} - ${m.oppScore}
+              </div>
+              <div class="flex-1">
+                <p class="text-sm font-bold text-slate-200 truncate">${m.opponent}</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400">${m.note || 'Trận đấu giao hữu'}</p>
+            <button onclick="switchTab('matches')" class="w-full py-2 rounded-xl bg-qng-card hover:bg-qng-blue/30 border border-qng-border text-xs font-semibold text-white transition">
+              Xem chi tiết trận đấu
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // 2. RENDER SQUAD
+    function renderSquad() {
+      const matches = getFilteredMatches();
+      const query = document.getElementById('player-search').value.trim().toLowerCase();
+      const sortBy = document.getElementById('player-sort').value;
+
+      let list = computePlayerStats(matches).filter(p =>
+        p.name.toLowerCase().includes(query) || String(p.number).includes(query)
+      );
+
+      list.sort((a, b) => {
+        if (sortBy === 'number') return a.number - b.number;
+        return b[sortBy] - a[sortBy] || b.ga - a.ga || a.number - b.number;
+      });
+
+      const tbody = document.getElementById('squad-tbody');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 8 : 7}" class="py-10 text-center text-slate-400">Không tìm thấy cầu thủ nào.</td></tr>`;
+        return;
+      }
+
+      const posColors = {
+        'Thủ môn': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        'Hậu vệ': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+        'Tiền vệ': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        'Tiền đạo': 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+      };
+
+      tbody.innerHTML = list.map(p => `
+        <tr class="hover:bg-qng-navy/50 transition">
+          <td class="py-3.5 px-4 text-center">
+            <span class="inline-flex w-9 h-9 rounded-xl bg-qng-navy border border-qng-border items-center justify-center font-black text-qng-light">${p.number}</span>
+          </td>
+          <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">${p.name}</td>
+          <td class="py-3.5 px-4">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${posColors[p.position] || 'bg-slate-700 text-slate-200 border-slate-600'}">${p.position}</span>
+          </td>
+          <td class="py-3.5 px-4 text-center font-semibold text-slate-200">${p.appearances}</td>
+          <td class="py-3.5 px-4 text-center font-extrabold text-qng-light">${p.goals}</td>
+          <td class="py-3.5 px-4 text-center font-extrabold text-purple-300">${p.assists}</td>
+          <td class="py-3.5 px-4 text-center font-black text-qng-gold">${p.ga}</td>
+          ${isAdmin ? `
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <button onclick="openPlayerModal('${p.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-qng-blue text-slate-300 hover:text-white transition mr-1" title="Sửa">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="deletePlayer('${p.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white transition" title="Xóa">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </td>
+          ` : ''}
+        </tr>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // CRUD Cầu thủ
+    function openPlayerModal(id = null) {
+      const formTitle = document.getElementById('modal-player-title');
+      if (id) {
+        const p = appData.players.find(x => x.id === id);
+        if (!p) return;
+        formTitle.textContent = 'Chỉnh sửa cầu thủ';
+        document.getElementById('player-id').value = p.id;
+        document.getElementById('player-number').value = p.number;
+        document.getElementById('player-name').value = p.name;
+        document.getElementById('player-position').value = p.position;
+      } else {
+        formTitle.textContent = 'Thêm cầu thủ mới';
+        document.getElementById('player-id').value = '';
+        document.getElementById('player-number').value = '';
+        document.getElementById('player-name').value = '';
+        document.getElementById('player-position').value = 'Tiền vệ';
+      }
+      openModal('modal-player');
+    }
+
+    function savePlayer(e) {
+      e.preventDefault();
+      const id = document.getElementById('player-id').value;
+      const number = Number(document.getElementById('player-number').value);
+      const name = document.getElementById('player-name').value.trim();
+      const position = document.getElementById('player-position').value;
+
+      if (id) {
+        const idx = appData.players.findIndex(p => p.id === id);
+        if (idx !== -1) appData.players[idx] = { ...appData.players[idx], number, name, position };
+        showToast('Đã cập nhật thông tin cầu thủ!');
+      } else {
+        appData.players.push({ id: 'p_' + Date.now(), number, name, position });
+        showToast('Đã thêm cầu thủ mới!');
+      }
+      persistData();
+      closeModal('modal-player');
+      renderAll();
+    }
+
+    function deletePlayer(id) {
+      const p = appData.players.find(x => x.id === id);
+      if (!p) return;
+      appData.players = appData.players.filter(x => x.id !== id);
+      appData.matches.forEach(m => { if (m.stats) delete m.stats[id]; });
+      persistData();
+      renderAll();
+      showToast(`Đã xóa cầu thủ ${p.name}.`, 'info');
+    }
+
+    // 3. RENDER MATCHES
+    function toggleMatchDetails(id) {
+      if (expandedMatches.has(id)) expandedMatches.delete(id);
+      else expandedMatches.add(id);
+      renderMatches();
+    }
+
+    function renderMatches() {
+      const matches = getFilteredMatches();
+      const container = document.getElementById('matches-list');
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="glass-card rounded-2xl p-10 text-center text-slate-400">Chưa có trận đấu nào trong tháng đã chọn.</div>`;
+        return;
+      }
+
+      const playerMap = Object.fromEntries(appData.players.map(p => [p.id, p]));
+
+      container.innerHTML = matches.map(m => {
+        const isOpen = expandedMatches.has(m.id);
+        const result = m.qngScore > m.oppScore ? 'win' : m.qngScore === m.oppScore ? 'draw' : 'loss';
+        const badgeHTML = result === 'win'
+          ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">THẮNG</span>`
+          : result === 'draw'
+          ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">HÒA</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">THUA</span>`;
+
+        const participants = Object.entries(m.stats || {})
+          .filter(([pid, st]) => st.played && playerMap[pid])
+          .map(([pid, st]) => ({ ...playerMap[pid], ...st }))
+          .sort((a, b) => a.number - b.number);
+
+        const scorers = participants.filter(p => p.goals > 0);
+        const assisters = participants.filter(p => p.assists > 0);
+
+        return `
+          <div class="glass-card rounded-2xl overflow-hidden transition hover:border-qng-blue/60">
+            <div onclick="toggleMatchDetails('${m.id}')" class="p-4 sm:p-5 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="text-center min-w-[74px] bg-qng-navy border border-qng-border rounded-xl py-2 px-2">
+                  <p class="text-[11px] text-slate-400 font-semibold">${formatDateVN(m.date)}</p>
+                  <div class="mt-1">${badgeHTML}</div>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                    <span class="text-base sm:text-lg font-black text-qng-light">QNG FC</span>
+                    <span class="px-3 py-0.5 rounded-lg bg-qng-navy border border-qng-border text-lg sm:text-xl font-black text-white">${m.qngScore} - ${m.oppScore}</span>
+                    <span class="text-base sm:text-lg font-bold text-white">${m.opponent}</span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${m.note || 'Giao hữu'} • ${participants.length} cầu thủ tham gia
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 self-end sm:self-center">
+                ${isAdmin ? `
+                  <button onclick="event.stopPropagation(); openMatchModal('${m.id}')" class="p-2 rounded-lg bg-slate-800 hover:bg-qng-blue text-slate-300 hover:text-white transition" title="Sửa trận">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                  </button>
+                  <button onclick="event.stopPropagation(); deleteMatch('${m.id}')" class="p-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white transition" title="Xóa trận">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                ` : ''}
+                <span class="p-2 rounded-lg bg-qng-navy text-slate-300">
+                  <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </div>
+
+            ${isOpen ? `
+              <div class="border-t border-qng-border/70 bg-qng-navy/50 p-4 sm:p-5 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="p-3.5 rounded-xl bg-qng-card/70 border border-qng-border/60">
+                    <p class="text-xs font-bold text-qng-light uppercase tracking-wider mb-2">⚽ Ghi bàn</p>
+                    <div class="flex flex-wrap gap-2">
+                      ${scorers.length ? scorers.map(p => `<span class="px-2.5 py-1 rounded-lg bg-qng-blue/20 border border-qng-blue/40 text-xs font-bold text-white">#${p.number} ${p.name} (${p.goals})</span>`).join('') : '<span class="text-xs text-slate-400">Chưa ghi nhận</span>'}
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-qng-card/70 border border-qng-border/60">
+                    <p class="text-xs font-bold text-purple-300 uppercase tracking-wider mb-2">🅰️ Kiến tạo</p>
+                    <div class="flex flex-wrap gap-2">
+                      ${assisters.length ? assisters.map(p => `<span class="px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-500/40 text-xs font-bold text-white">#${p.number} ${p.name} (${p.assists})</span>`).join('') : '<span class="text-xs text-slate-400">Chưa ghi nhận</span>'}
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Danh sách ra sân (${participants.length})</p>
+                  <div class="flex flex-wrap gap-2">
+                    ${participants.length ? participants.map(p => `
+                      <span class="px-2.5 py-1 rounded-lg bg-qng-navy border border-qng-border text-xs font-semibold text-slate-200">
+                        <strong class="text-qng-light">#${p.number}</strong> ${p.name}
+                      </span>
+                    `).join('') : '<span class="text-xs text-slate-400">Chưa chọn cầu thủ nào.</span>'}
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // CRUD Trận đấu
+    function openMatchModal(id = null) {
+      const m = id ? appData.matches.find(x => x.id === id) : null;
+      document.getElementById('modal-match-title').textContent = m ? 'Chỉnh sửa trận đấu' : 'Thêm trận đấu mới';
+      document.getElementById('match-id').value = m ? m.id : '';
+      document.getElementById('match-date').value = m ? m.date : new Date().toISOString().slice(0, 10);
+      document.getElementById('match-opponent').value = m ? m.opponent : '';
+      document.getElementById('match-qng-score').value = m ? m.qngScore : 0;
+      document.getElementById('match-opp-score').value = m ? m.oppScore : 0;
+      document.getElementById('match-note').value = m ? (m.note || '') : '';
+
+      const checklist = document.getElementById('match-players-checklist');
+      const sortedPlayers = [...appData.players].sort((a, b) => a.number - b.number);
+      checklist.innerHTML = sortedPlayers.map(p => {
+        const st = (m && m.stats && m.stats[p.id]) || { played: false, goals: 0, assists: 0 };
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-qng-navy/80 border border-qng-border/70">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" class="match-p-played w-4 h-4 accent-qng-blue rounded" data-pid="${p.id}" ${st.played ? 'checked' : ''} />
+              <span class="text-xs font-black text-qng-light w-7">#${p.number}</span>
+              <span class="text-sm font-semibold text-white truncate">${p.name}</span>
+            </label>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="flex items-center gap-1 text-[11px] text-slate-400">
+                BT
+                <input type="number" min="0" value="${st.goals || 0}" class="match-p-goals w-12 bg-qng-card border border-qng-border rounded-lg px-1.5 py-1 text-center text-xs font-bold text-white" data-pid="${p.id}" />
+              </label>
+              <label class="flex items-center gap-1 text-[11px] text-slate-400">
+                KT
+                <input type="number" min="0" value="${st.assists || 0}" class="match-p-assists w-12 bg-qng-card border border-qng-border rounded-lg px-1.5 py-1 text-center text-xs font-bold text-white" data-pid="${p.id}" />
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      openModal('modal-match');
+    }
+
+    function saveMatch(e) {
+      e.preventDefault();
+      const id = document.getElementById('match-id').value;
+      const date = document.getElementById('match-date').value;
+      const opponent = document.getElementById('match-opponent').value.trim();
+      const qngScore = Number(document.getElementById('match-qng-score').value || 0);
+      const oppScore = Number(document.getElementById('match-opp-score').value || 0);
+      const note = document.getElementById('match-note').value.trim();
+
+      const stats = {};
+      document.querySelectorAll('.match-p-played').forEach(cb => {
+        const pid = cb.dataset.pid;
+        const played = cb.checked;
+        const goals = Number(document.querySelector(`.match-p-goals[data-pid="${pid}"]`).value || 0);
+        const assists = Number(document.querySelector(`.match-p-assists[data-pid="${pid}"]`).value || 0);
+        if (played || goals > 0 || assists > 0) {
+          stats[pid] = { played: true, goals, assists };
+        }
+      });
+
+      const matchObj = { id: id || 'm_' + Date.now(), date, opponent, qngScore, oppScore, note, stats };
+      if (id) {
+        const idx = appData.matches.findIndex(m => m.id === id);
+        if (idx !== -1) appData.matches[idx] = matchObj;
+        showToast('Đã cập nhật trận đấu!');
+      } else {
+        appData.matches.push(matchObj);
+        showToast('Đã thêm trận đấu mới!');
+      }
+
+      persistData();
+      closeModal('modal-match');
+      renderAll();
+    }
+
+    function deleteMatch(id) {
+      appData.matches = appData.matches.filter(m => m.id !== id);
+      persistData();
+      renderAll();
+      showToast('Đã xóa trận đấu.', 'info');
+    }
+
+    // 4. RENDER HIGHLIGHTS
+    function getEmbedPlayerHTML(url) {
+      if (!url) return `<div class="aspect-video bg-qng-navy flex items-center justify-center text-slate-500 text-xs">Không có nguồn video</div>`;
+      // YouTube
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+      if (ytMatch) {
+        return `<iframe class="w-full aspect-video" src="https://www.youtube.com/embed/${ytMatch[1]}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+      // Video trực tiếp (MP4 / Blob URL)
+      return `<video controls class="w-full aspect-video bg-black" src="${url}"></video>`;
+    }
+
+    function renderHighlights() {
+      const grid = document.getElementById('highlights-grid');
+      if (appData.videos.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-10 text-center text-slate-400">Chưa có video highlight nào.</div>`;
+        return;
+      }
+
+      const matchMap = Object.fromEntries(appData.matches.map(m => [m.id, m]));
+      const sorted = [...appData.videos].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      grid.innerHTML = sorted.map(v => {
+        const m = matchMap[v.matchId];
+        return `
+          <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="bg-black">${getEmbedPlayerHTML(v.url)}</div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-white text-sm leading-snug">${v.title}</h4>
+                <p class="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1.5">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${formatDateVN(v.date)}
+                  ${m ? `• vs ${m.opponent}` : ''}
+                </p>
+              </div>
+              ${isAdmin ? `
+                <div class="flex justify-end pt-2 border-t border-qng-border/60">
+                  <button onclick="deleteVideo('${v.id}')" class="px-3 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-semibold flex items-center gap-1 transition">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa video
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openVideoModal() {
+      document.getElementById('video-title').value = '';
+      document.getElementById('video-date').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('video-url').value = '';
+      document.getElementById('video-file').value = '';
+
+      const select = document.getElementById('video-match');
+      const sortedMatches = [...appData.matches].sort((a, b) => new Date(b.date) - new Date(a.date));
+      select.innerHTML = `<option value="">-- Không gắn trận --</option>` +
+        sortedMatches.map(m => `<option value="${m.id}">${formatDateVN(m.date)} - vs ${m.opponent} (${m.qngScore}-${m.oppScore})</option>`).join('');
+
+      openModal('modal-video');
+    }
+
+    function saveVideo(e) {
+      e.preventDefault();
+      const title = document.getElementById('video-title').value.trim();
+      const date = document.getElementById('video-date').value;
+      const matchId = document.getElementById('video-match').value;
+      let url = document.getElementById('video-url').value.trim();
+      const fileInput = document.getElementById('video-file');
+
+      if (!url && fileInput.files && fileInput.files[0]) {
+        url = URL.createObjectURL(fileInput.files[0]);
+      }
+
+      if (!url) {
+        showToast('Vui lòng nhập link video hoặc chọn file video!', 'error');
+        return;
+      }
+
+      appData.videos.push({ id: 'v_' + Date.now(), title, date, matchId, url });
+      persistData();
+      closeModal('modal-video');
+      renderHighlights();
+      showToast('Đã thêm video highlight!');
+    }
+
+    function deleteVideo(id) {
+      appData.videos = appData.videos.filter(v => v.id !== id);
+      persistData();
+      renderHighlights();
+      showToast('Đã xóa video.', 'info');
+    }
+
+    // Sao lưu & Khôi phục JSON
+    function exportDataJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `qng-fc-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống file sao lưu JSON!');
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && Array.isArray(parsed.players) && Array.isArray(parsed.matches)) {
+            appData = {
+              players: parsed.players,
+              matches: parsed.matches,
+              videos: Array.isArray(parsed.videos) ? parsed.videos : []
+            };
+            persistData();
+            renderAll();
+            showToast('Nhập dữ liệu JSON thành công!');
+          } else {
+            showToast('File JSON không đúng định dạng.', 'error');
+          }
+        } catch {
+          showToast('Lỗi đọc file JSON.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetDemoData() {
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      persistData();
+      renderAll();
+      showToast('Đã khôi phục dữ liệu mẫu QNG FC!', 'info');
+    }
+
+    // Khởi chạy ứng dụng
+    window.addEventListener('DOMContentLoaded', () => {
+      syncAdminUI();
+      switchTab('overview');
+      renderAll();
+    });
+  </script>
+</body>
+</html>
