@@ -66,6 +66,26 @@
       border: 1px solid #1B3A5E;
     }
   </style>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCDr5Hbmp4KwgtixmbCmxaNofHKLz9xVHU",
+    authDomain: "qng-fc-ngquang17.firebaseapp.com",
+    projectId: "qng-fc-ngquang17",
+    storageBucket: "qng-fc-ngquang17.firebasestorage.app",
+    messagingSenderId: "276795958366",
+    appId: "1:276795958366:web:6aaa554ec9bbc247e980cf"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  window.firebaseAuth = getAuth(app);
+  window.firebaseDb = getFirestore(app);
+  window.firebaseSignIn = (email, password) => signInWithEmailAndPassword(window.firebaseAuth, email, password);
+  window.firebaseSignOut = () => signOut(window.firebaseAuth);
+</script>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-qng-blue selection:text-white">
 
